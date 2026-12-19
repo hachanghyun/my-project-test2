@@ -122,6 +122,21 @@ img { max-width: 100%; display: block; }
 .product .btn { flex-shrink: 0; }
 .product .btn.added { background: var(--text); }
 
+/* 찜 */
+.like-summary { color: var(--muted); margin: 0 0 4px; }
+.like-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--point);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.like-btn.liked { transform: scale(1.1); }
+
 /* 장바구니 */
 .cart-section {
   background: var(--card);

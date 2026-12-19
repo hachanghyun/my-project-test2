@@ -8,9 +8,12 @@ const PRODUCTS = [
 ];
 
 const STORAGE_KEY = 'dalgom-cart';
+const LIKES_KEY = 'dalgom-likes';
 
 // 장바구니: { 상품id: 수량 }
 let cart = loadCart();
+// 찜: [상품id, ...]
+let likes = loadLikes();
 
 function loadCart() {
   try {
@@ -23,6 +26,23 @@ function loadCart() {
 function saveCart() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch (e) {
+    // 저장이 안 되는 환경이면 그냥 넘어간다
+  }
+}
+
+function loadLikes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LIKES_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLikes() {
+  try {
+    localStorage.setItem(LIKES_KEY, JSON.stringify(likes));
   } catch (e) {
     // 저장이 안 되는 환경이면 그냥 넘어간다
   }
@@ -71,6 +91,12 @@ function renderProducts() {
     info.innerHTML = `<div class="product-name">${p.name}</div><div class="product-price">${won(p.price)}</div>`;
     li.appendChild(info);
 
+    const likeBtn = document.createElement('button');
+    likeBtn.className = 'like-btn';
+    likeBtn.dataset.id = p.id;
+    likeBtn.addEventListener('click', () => toggleLike(p.id));
+    li.appendChild(likeBtn);
+
     const btn = document.createElement('button');
     btn.className = 'btn btn-primary';
     btn.textContent = '담기';
@@ -87,6 +113,30 @@ function renderProducts() {
 
     lists[p.type].appendChild(li);
   });
+}
+
+// 찜 누르기 / 풀기
+function toggleLike(id) {
+  likes = likes.includes(id) ? likes.filter(x => x !== id) : [...likes, id];
+  saveLikes();
+  renderLikes();
+}
+
+// 하트 모양과 '찜한 상품' 문구 그리기
+function renderLikes() {
+  document.querySelectorAll('.like-btn').forEach(btn => {
+    const product = findProduct(btn.dataset.id);
+    const liked = likes.includes(product.id);
+    btn.textContent = liked ? '♥' : '♡';
+    btn.classList.toggle('liked', liked);
+    btn.setAttribute('aria-pressed', liked);
+    btn.setAttribute('aria-label', `${product.name} 찜하기`);
+  });
+
+  const names = likes.map(findProduct).filter(Boolean).map(p => p.name);
+  document.getElementById('like-summary').textContent = names.length
+    ? `♥ 찜한 상품 : ${names.join(', ')}`
+    : '♡ 마음에 드는 빵은 하트를 눌러 찜해 두세요.';
 }
 
 function addToCart(id) {
@@ -179,12 +229,15 @@ document.getElementById('close-btn').addEventListener('click', closeModal);
 
 // 체험 데이터 지우기
 document.getElementById('reset-btn').addEventListener('click', () => {
-  if (!confirm('장바구니 등 이 사이트에 저장된 체험 데이터를 모두 지울까요?')) return;
+  if (!confirm('장바구니·찜 등 이 사이트에 저장된 체험 데이터를 모두 지울까요?')) return;
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LIKES_KEY);
   } catch (e) {}
   cart = {};
+  likes = [];
   renderCart();
+  renderLikes();
   alert('체험 데이터를 지웠어요.');
 });
 
@@ -200,4 +253,5 @@ if (heroImg.complete && heroImg.naturalWidth === 0) {
 }
 
 renderProducts();
+renderLikes();
 renderCart();
