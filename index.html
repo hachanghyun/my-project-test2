@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달곰 - 매일 아침 굽는 동네 빵집</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. 맨 위 -->
+  <header class="hero">
+    <div class="hero-text">
+      <h1>달곰</h1>
+      <p class="tagline">매일 아침 굽는 동네 빵집</p>
+      <a href="#menu" class="btn btn-primary">빵 고르러 가기</a>
+    </div>
+    <div class="hero-photo">
+      <img src="images/main.jpg" alt="달곰 빵 진열대" class="photo" id="hero-img">
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 상품 목록 -->
+    <section id="menu" class="section">
+      <h2>오늘의 메뉴</h2>
+
+      <h3 class="category">빵</h3>
+      <ul class="product-list" id="bread-list"></ul>
+
+      <h3 class="category">음료</h3>
+      <ul class="product-list" id="drink-list"></ul>
+    </section>
+
+    <!-- 3. 장바구니와 주문 -->
+    <section id="cart" class="section cart-section">
+      <h2>장바구니</h2>
+      <p class="empty-message" id="cart-empty">아직 담은 상품이 없어요. 위에서 '담기'를 눌러 보세요.</p>
+      <ul class="cart-list" id="cart-list"></ul>
+      <div class="cart-total">
+        <span>합계</span>
+        <strong id="cart-total">0원</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkout-btn" disabled>체험 결제</button>
+      <p class="notice">※ 체험용입니다. 실제로 결제되지 않습니다.</p>
+    </section>
+
+    <!-- 4. 자주 묻는 질문 -->
+    <section id="faq" class="section">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>예약되나요?</summary>
+        <p>[예시] 전날까지 가게에서 말씀해 주시면 준비해 드려요.</p>
+      </details>
+      <details>
+        <summary>주차되나요?</summary>
+        <p>[예시] 가게 앞 공간이 좁아 주차는 어려워요. 근처 공영주차장을 이용해 주세요.</p>
+      </details>
+      <details>
+        <summary>남은 빵은 어떻게 보관하나요?</summary>
+        <p>[예시] 당일에 드시기 어려우면 밀봉해서 냉동실에 넣고, 드시기 전에 데워 주세요.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- 5. 맨 아래 -->
+  <footer class="footer">
+    <p>이 사이트는 연습용 체험 사이트입니다.<br>실제 주문·결제가 이루어지지 않으며, 정보는 이 컴퓨터의 브라우저에만 저장됩니다.</p>
+    <button class="btn btn-outline" id="reset-btn">체험 데이터 지우기</button>
+  </footer>
+
+  <!-- 주문 확인 / 완료 창 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="confirm-view">
+        <h2 id="modal-title">주문 내용 확인</h2>
+        <ul class="confirm-list" id="confirm-list"></ul>
+        <div class="cart-total">
+          <span>합계</span>
+          <strong id="confirm-total">0원</strong>
+        </div>
+        <p class="notice">※ 체험 결제입니다. 실제로 결제되지 않습니다.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancel-btn">돌아가기</button>
+          <button class="btn btn-primary" id="confirm-btn">체험 결제하기</button>
+        </div>
+      </div>
+      <div id="done-view" hidden>
+        <h2>주문 완료!</h2>
+        <p class="done-message">체험 주문이 완료되었어요.<br>장바구니는 비워졌습니다.</p>
+        <p class="notice">※ 체험용입니다. 실제로 결제되지 않았습니다.</p>
+        <button class="btn btn-primary btn-block" id="close-btn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
